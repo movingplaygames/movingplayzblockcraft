@@ -13,8 +13,7 @@
     <div class="hud-brand">🧱 무무크래프팅 <small>크리에이티브</small></div>
     <div class="hud-actions"><button id="photoButton" class="glass-button">📷 사진</button><button id="saveButton" class="glass-button">그만 / 저장</button></div>
   </header>
-  <div id="crosshair">＋</div>
-  <div id="toast" role="status"></div>
+  <div id="crosshair">＋</div><div id="toast" role="status"></div>
   <div id="hotbar" class="hidden" aria-label="블록 선택">
     <button class="slot active" data-block="grass" aria-label="잔디 블록"><span>1</span><i class="block grass"></i></button>
     <button class="slot" data-block="dirt" aria-label="흙 블록"><span>2</span><i class="block dirt"></i></button>
@@ -23,33 +22,31 @@
     <button class="slot" data-block="glass" aria-label="유리 블록"><span>5</span><i class="block glass"></i></button>
     <button class="slot" data-block="lamp" aria-label="램프 블록"><span>6</span><i class="block lamp"></i></button>
   </div>
+  <div id="mobileControls" class="hidden">
+    <div class="move-pad"><button data-move="forward" aria-label="앞으로">▲</button><div><button data-move="left" aria-label="왼쪽">◀</button><button data-move="back" aria-label="뒤로">▼</button><button data-move="right" aria-label="오른쪽">▶</button></div></div>
+    <div class="touch-actions"><button id="mobileJump">점프</button><button id="mobilePlace">설치</button><button id="mobileBreak">캐기</button></div>
+  </div>
   <main id="menu" class="menu-screen">
-    <div class="brand-mark">무무<span>크래프팅</span></div>
-    <p class="tagline">친구와 함께 블록으로 만드는 나만의 세상</p>
+    <div class="brand-mark">무무<span>크래프팅</span></div><p class="tagline">친구와 함께 블록으로 만드는 나만의 세상</p>
     <section id="homePanel" class="menu-card">
       <p class="eyebrow">어서 와요, 건축가님!</p>
       <div class="main-actions"><button id="soloButton" class="choice green"><b>혼자 플레이</b><small>나만의 운동장을 만들어요</small></button><button id="friendsButton" class="choice blue"><b>친구랑 플레이</b><small>함께 만드는 세상</small></button></div>
       <button id="continueButton" class="wide-button hidden">이어하기</button>
-      <div class="home-links"><button id="helpButton" class="link-button">조작 방법</button></div>
+      <div class="home-links"><button id="helpButton" class="link-button">조작 방법</button><span>·</span><button id="soundButton" class="link-button">♫ 소리 켜기</button></div>
     </section>
-    <section id="modePanel" class="menu-card hidden">
-      <button class="back-button" data-back="home">← 처음으로</button><p class="eyebrow">어떤 모험을 할까요?</p>
+    <section id="modePanel" class="menu-card hidden"><button class="back-button" data-back="home">← 처음으로</button><p class="eyebrow">어떤 모험을 할까요?</p>
       <button id="creativeButton" class="mode-card"><span class="mode-icon">🏗️</span><span><b>크리에이티브</b><small>블록을 마음껏 놓고 건축해요</small></span><strong>›</strong></button>
+      <button class="mode-card disabled" id="otherModeButton"><span class="mode-icon">🌙</span><span><b>다른 모드</b><small>새로운 모험을 준비하고 있어요</small></span><strong>›</strong></button>
+      <button id="friendRoomButton" class="wide-button hidden">친구 방 만들기</button>
     </section>
-    <section id="worldPanel" class="menu-card hidden">
-      <button class="back-button" data-back="mode">← 모드 선택</button><p class="eyebrow">새 운동장 만들기</p>
+    <section id="worldPanel" class="menu-card hidden"><button class="back-button" data-back="mode">← 모드 선택</button><p class="eyebrow">새 운동장 만들기</p>
       <button id="emptyWorldButton" class="world-card"><span class="world-preview empty-preview">🌱</span><span><b>텅 빈 운동장</b><small>자유롭게 꾸밀 수 있는 넓은 초원</small></span><strong>›</strong></button>
       <button id="mumuWorldButton" class="world-card"><span class="world-preview park-preview">⚽</span><span><b>무무 월드</b><small>작은 공원에서 건축을 시작해요</small></span><strong>›</strong></button>
     </section>
-    <section id="pausePanel" class="menu-card hidden">
-      <p class="eyebrow">잠깐 쉬는 중</p><h2>작품은 자동 저장돼요</h2><p class="subcopy">이 기기의 브라우저에 건축 내용을 저장합니다.</p>
-      <button id="resumeButton" class="wide-button green-button">계속 만들기</button><button id="saveHomeButton" class="wide-button">저장하고 처음으로</button>
-    </section>
-    <section id="helpPanel" class="menu-card hidden">
-      <button class="back-button" data-back="home">← 돌아가기</button><p class="eyebrow">조작 설명서</p>
-      <div class="instructions"><p><b>이동</b><span>W A S D</span></p><p><b>시점 이동</b><span>마우스 움직이기</span></p><p><b>점프</b><span>Space</span></p><p><b>블록 설치</b><span>마우스 오른쪽 버튼</span></p><p><b>블록 캐기</b><span>마우스 왼쪽 버튼</span></p><p><b>블록 바꾸기</b><span>숫자 1–6</span></p></div>
-    </section>
+    <section id="pausePanel" class="menu-card hidden"><p class="eyebrow">잠깐 쉬는 중</p><h2>작품은 자동 저장돼요</h2><p class="subcopy">이 기기의 브라우저에 건축 내용을 저장합니다.</p><button id="resumeButton" class="wide-button green-button">계속 만들기</button><button id="saveHomeButton" class="wide-button">저장하고 처음으로</button><button id="photoModeButton" class="link-button">📷 사진 모드</button></section>
+    <section id="helpPanel" class="menu-card hidden"><button class="back-button" data-back="home">← 돌아가기</button><p class="eyebrow">조작 설명서</p><div class="instructions"><p><b>이동</b><span>W A S D</span></p><p><b>시점 이동</b><span>마우스 움직이기</span></p><p><b>점프</b><span>Space</span></p><p><b>블록 설치</b><span>마우스 오른쪽 버튼</span></p><p><b>블록 캐기</b><span>마우스 왼쪽 버튼</span></p><p><b>블록 바꾸기</b><span>숫자 1–6</span></p></div></section>
   </main>
+  <div id="photoOverlay" class="photo-overlay hidden"><div><b>사진 모드</b><span>화면을 클릭해 시점을 움직인 뒤 촬영하세요</span><button id="takePhotoButton">찰칵! 📸</button><button id="exitPhotoButton" class="glass-button">돌아가기</button></div></div>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
   <script type="module" src="game.js"></script>
 </body>

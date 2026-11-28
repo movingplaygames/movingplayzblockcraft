@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movingplayz Blockcraft</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="game" aria-label="3D block sandbox game"></canvas>
+    <div id="startScreen" class="overlay">
+      <div class="panel">
+        <div class="logo">Movingplayz</div>
+        <h1>BLOCKCRAFT</h1>
+        <p>무한한 세계를 탐험하고 직접 만드세요</p>
+        <button id="playButton">게임 시작</button>
+      </div>
+    </div>
+    <div id="crosshair">+</div>
+    <div id="toast"></div>
+    <div id="hotbar">
+      <div class="slot active" data-block="grass"><span>1</span><i class="block grass"></i></div>
+      <div class="slot" data-block="dirt"><span>2</span><i class="block dirt"></i></div>
+      <div class="slot" data-block="stone"><span>3</span><i class="block stone"></i></div>
+      <div class="slot" data-block="wood"><span>4</span><i class="block wood"></i></div>
+      <div class="slot" data-block="leaves"><span>5</span><i class="block leaves"></i></div>
+    </div>
+    <script type="importmap">
+      {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+    </script>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
